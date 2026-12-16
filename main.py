@@ -1,3 +1,5 @@
+"""Write the Kitchen Perfumery Bleu entry text to /output/entry.txt."""
+
 import os
 
 ENTRY = """Blue Kitchen Perfume (inspired-by, makes 50.0 g)
@@ -11,9 +13,11 @@ Patch test: dab a little finished perfume on your inner elbow, wait 24 hours, an
 """
 
 def main():
+    text = ENTRY.strip() + "\n"
+    assert 1 <= len(text) <= 800, len(text)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(text)
 
 if __name__ == "__main__":
     main()
